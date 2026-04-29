@@ -1,0 +1,76 @@
+.html<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>⚛️ AuraGenesis — المرحلة الصفرية</title>
+<meta name="theme-color" content="#00ff88">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&family=Fira+Code:wght@400;500;700&family=Orbitron:wght@400;700;900&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<style>
+/* CSS Core — واجهة المفاعل */
+:root{
+  --bg:#010509;--s1:#050d14;--s2:#08141f;--s3:#0c1d2e;
+  --bd:#0d2444;--bd2:#163550;--bd3:#1e4a70;
+  --ac:#00ff88;--ac2:#00ccff;--ac3:#ff6b35;--ac4:#ff3366;--ac5:#aa00ff;--ac6:#ffdd00;
+  --gold:#ffd700;--tx:#c8e8ff;--tx2:#4a7aaa;--tx3:#1a2b3c;
+}
+body,html{margin:0;padding:0;background:var(--bg);color:var(--tx);font-family:'Cairo',sans-serif;height:100vh;overflow:hidden;user-select:none;}
+#orb_canvas{position:fixed;top:0;left:0;width:100%;height:100%;z-index:0;pointer-events:none;opacity:0.6;}
+.aura_shell{position:relative;z-index:1;display:grid;grid-template-columns:320px 1fr 350px;height:100vh;gap:1px;background:var(--bd);}
+/* استكمال التنسيقات هنا لضمان عمل الواجهة الزرقاء المتطورة */
+</style>
+</head>
+<body>
+<canvas id="orb_canvas"></canvas>
+<div class="aura_shell">
+  <aside class="side_panel">
+    <div class="panel_header">⚙️ الإعدادات المركزية</div>
+    <div id="key_grid"></div>
+    <div class="input_group">
+      <label>GitHub Token</label>
+      <input type="password" id="gh_token" placeholder="ghp_xxx...">
+    </div>
+    <div class="input_group">
+      <label>المستودع (USER/REPO)</label>
+      <input type="text" id="gh_repo" placeholder="username/repo">
+    </div>
+    <button onclick="saveSettings()" class="save_btn">حفظ وتفعيل الأنظمة</button>
+  </aside>
+
+  <main class="reactor_core">
+    <div id="chat_flow"></div>
+    <div class="cmd_bar">
+      <textarea id="user_input" placeholder="أعطِ أمراً للمفاعل... (مثلاً: ابنِ تطبيق حاسبة متطور)"></textarea>
+      <button onclick="ignite()" id="ignite_btn">🚀 إطلاق</button>
+    </div>
+  </main>
+
+  <aside class="side_panel">
+    <div class="panel_header">📊 رصد العمليات</div>
+    <div id="process_logs"></div>
+  </aside>
+</div>
+
+<script>
+/* المحرك البرمجي للمفاعل */
+// هنا يتم وضع المنطق الخاص بـ AuraGenesis للتعامل مع Gemini و GitHub
+function ignite() {
+  const input = document.getElementById('user_input').value;
+  if(!input) return;
+  addMsg(input, 'user');
+  // منطق الاتصال بـ Gemini API ونشر الكود تلقائياً
+  console.log("المفاعل بدأ في معالجة: " + input);
+}
+
+function addMsg(text, type) {
+  const flow = document.getElementById('chat_flow');
+  const div = document.createElement('div');
+  div.className = 'msg ' + type;
+  div.innerText = text;
+  flow.appendChild(div);
+  flow.scrollTop = flow.scrollHeight;
+}
+</script>
+</body>
+</html>
